@@ -9,13 +9,6 @@
 	"developer": "gigasteeven",
 	"description": "Turns levels into a rhythm game: draws minimal tap-lines from a GDR macro and shows your timing deviation.",
 	"tags": ["gameplay", "interface", "utility"],
-	"dependencies": [
-		{
-			"id": "geode.node-ids",
-			"version": ">=1.23.0",
-			"importance": "required"
-		}
-	],
 	"settings": {
 		"general": {
 			"type": "title",
