@@ -1,0 +1,203 @@
+{
+	"geode": "5.7.1",
+	"gd": {
+		"win": "2.2081"
+	},
+	"id": "gigasteeven.rhythmlove",
+	"name": "RhythmLove",
+	"version": "v1.0.0",
+	"developer": "gigasteeven",
+	"description": "Turns levels into a rhythm game: draws minimal tap-lines from a GDR macro and shows your timing deviation.",
+	"tags": ["gameplay", "interface", "utility"],
+	"dependencies": [
+		{
+			"id": "geode.node-ids",
+			"version": ">=1.23.0",
+			"importance": "required"
+		}
+	],
+	"settings": {
+		"general": {
+			"type": "title",
+			"name": "General"
+		},
+		"enabled": {
+			"type": "bool",
+			"name": "Enable Overlay",
+			"description": "Master toggle for the rhythm tap-line overlay.",
+			"default": true
+		},
+		"show-timing-text": {
+			"type": "bool",
+			"name": "Show Timing Text",
+			"description": "Show the millisecond deviation of each of your taps from the ideal input.",
+			"default": true
+		},
+		"timing-text-mode": {
+			"type": "string",
+			"name": "Timing Text Style",
+			"description": "What the timing popup shows when you tap.",
+			"default": "Deviation + In",
+			"one-of": ["Deviation + In", "Deviation (ms)", "In / Miss only"]
+		},
+		"perfect-text": {
+			"type": "string",
+			"name": "Perfect Text",
+			"description": "Text shown when a tap lands inside the timing window.",
+			"default": "In"
+		},
+		"judgment-window": {
+			"type": "float",
+			"name": "Timing Window (ms)",
+			"description": "Taps within this window (in milliseconds) count as perfect.",
+			"default": 50.0,
+			"min": 10.0,
+			"max": 200.0
+		},
+		"appearance": {
+			"type": "title",
+			"name": "Appearance"
+		},
+		"approach-time": {
+			"type": "float",
+			"name": "Approach Time (s)",
+			"description": "How many seconds ahead a tap-line appears before it must be pressed.",
+			"default": 1.4,
+			"min": 0.3,
+			"max": 4.0
+		},
+		"line-color": {
+			"type": "rgb",
+			"name": "Tap Line Color",
+			"default": "#33e1ff"
+		},
+		"release-color": {
+			"type": "rgb",
+			"name": "Release Line Color",
+			"default": "#ffb84d"
+		},
+		"line-opacity": {
+			"type": "float",
+			"name": "Line Opacity",
+			"description": "Opacity of the tap-lines (0 = invisible, 1 = solid). Keep it low so it does not block gameplay.",
+			"default": 0.45,
+			"min": 0.05,
+			"max": 1.0
+		},
+		"line-width": {
+			"type": "float",
+			"name": "Line Width (px)",
+			"default": 2.0,
+			"min": 1.0,
+			"max": 12.0
+		},
+		"line-height": {
+			"type": "float",
+			"name": "Line Height",
+			"description": "Fraction of the screen height that each tap-line spans.",
+			"default": 1.0,
+			"min": 0.1,
+			"max": 1.0
+		},
+		"show-judgment-line": {
+			"type": "bool",
+			"name": "Show Judgment Line",
+			"description": "Draw the fixed line where tap-lines should be pressed.",
+			"default": true
+		},
+		"judgment-line-color": {
+			"type": "rgb",
+			"name": "Judgment Line Color",
+			"default": "#ffffff"
+		},
+		"judgment-position": {
+			"type": "float",
+			"name": "Judgment Position",
+			"description": "Horizontal position of the judgment line (0 = left, 1 = right).",
+			"default": 0.32,
+			"min": 0.05,
+			"max": 0.95
+		},
+		"text-color": {
+			"type": "rgb",
+			"name": "Timing Text Color",
+			"default": "#ffffff"
+		},
+		"text-scale": {
+			"type": "float",
+			"name": "Timing Text Scale",
+			"default": 0.6,
+			"min": 0.2,
+			"max": 1.5
+		},
+		"gamemodes": {
+			"type": "title",
+			"name": "Hide In Gamemodes"
+		},
+		"hide-ship": {
+			"type": "bool",
+			"name": "Hide In Ship",
+			"default": true
+		},
+		"hide-wave": {
+			"type": "bool",
+			"name": "Hide In Wave",
+			"default": true
+		},
+		"hide-ufo": {
+			"type": "bool",
+			"name": "Hide In UFO",
+			"default": false
+		},
+		"hide-ball": {
+			"type": "bool",
+			"name": "Hide In Ball",
+			"default": false
+		},
+		"hide-robot": {
+			"type": "bool",
+			"name": "Hide In Robot",
+			"default": false
+		},
+		"hide-spider": {
+			"type": "bool",
+			"name": "Hide In Spider",
+			"default": false
+		},
+		"hide-swing": {
+			"type": "bool",
+			"name": "Hide In Swing",
+			"default": false
+		},
+		"sync": {
+			"type": "title",
+			"name": "Sync & Advanced"
+		},
+		"frame-offset": {
+			"type": "int",
+			"name": "Frame Offset",
+			"description": "Nudges the tap-lines earlier (-) or later (+) in frames to fine-tune sync.",
+			"default": 0,
+			"min": -30,
+			"max": 30
+		},
+		"include-p2": {
+			"type": "bool",
+			"name": "Include Player 2",
+			"description": "Also draw tap-lines for player 2 inputs (dual mode).",
+			"default": true
+		},
+		"show-releases": {
+			"type": "bool",
+			"name": "Show Releases",
+			"description": "Also draw a line where the button is released (useful for ship/hold levels).",
+			"default": false
+		},
+		"cbf-compensation": {
+			"type": "bool",
+			"name": "CBF Compensation",
+			"description": "When Click Between Frames is installed, keep the overlay locked to physics time for perfect sync.",
+			"default": true
+		}
+	}
+}
